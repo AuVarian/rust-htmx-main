@@ -14,12 +14,12 @@ pub async fn init_db(pool: &SqlitePool) -> sqlx::Result<()> {
     "#).execute(pool).await?;
 
     // default admin if missing
-    let exists: (i64,) = sqlx::query_as("SELECT COUNT(*) as c FROM users WHERE lower(username)=lower('admin')")
+    let exists: (i64,) = sqlx::query_as("SELECT COUNT(*) as c FROM users WHERE lower(username)=lower('Admin')")
         .fetch_one(pool).await?;
     if exists.0 == 0 {
         let hash = hash_password("admin").unwrap_or_else(|_| "invalid".to_string());
-        sqlx::query("INSERT INTO users (username, password_hash, role, disabled) VALUES (?1, ?2, 'admin', 0)")
-            .bind("admin")
+        sqlx::query("INSERT INTO users (username, password_hash, role, disabled) VALUES (?1, ?2, 'Admin', 0)")
+            .bind("Admin")
             .bind(hash)
             .execute(pool).await?;
     }

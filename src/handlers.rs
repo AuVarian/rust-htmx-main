@@ -51,6 +51,7 @@ pub async fn logout() -> actix_web::Result<impl Responder> {
     Ok(HttpResponse::Ok().cookie(cookie).insert_header((header::LOCATION, "/")).insert_header(("HX-Redirect", "/login")).finish())
 }
 
+
 #[get("/whoami")]
 pub async fn whoami(user: crate::auth::CurrentUser) -> actix_web::Result<impl Responder> {
     Ok(HttpResponse::Ok().json(serde_json::json!({
