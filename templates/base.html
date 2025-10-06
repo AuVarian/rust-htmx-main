@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/static/js/htmx.min.js"></script>
+  <link href="/static/css/output.css" rel="stylesheet">
+
+  <script>
+  document.addEventListener('htmx:afterRequest', (e) => {
+  const xhr = e.detail.xhr;
+  if (xhr.status >= 400) {
+    alert('Request failed: ' + xhr.responseText);
+  }
+});
+</script>
+  
+
+
+<script>
+  (() => {
+    const stored = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = stored ? stored === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", isDark);
+  })();
+</script>
+
+
+
+</head>
+<body class="bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
+  <header class="border-b bg-neutral-100 dark:bg-neutral-800">
+    <div class="mx-auto flex h-16 max-w-screen items-center gap-8 px-4 sm:px-6 lg:px-8">
+      <a class="block text-teal-600 dark:text-teal-300" href="#">
+        <span class="sr-only">Home</span>
+        <a id="home-link" href="/" hx-target="#main" hx-swap="innerHTML"
+          hx-push-url="true" class="flex items-center gap-2">
+          <img id="logo-img" src="/static/img/openvpn-light.svg" width="24" height="24" class="h-6 w-6" />
+          <span class="text-2xl font-semibold">Title</span>
+        </a>
+      </a>
+
+      <div class="flex flex-1 items-center justify-end md:justify-between">
+        <nav aria-label="Global" class="hidden md:block">
+
+
+          <ul class="flex flex-wrap text-sm font-medium text-center text-gray-500 dark:text-gray-400">
+              <li class="me-2">
+                  <a href="#" class="inline-block px-4 py-3 text-white bg-neutral-600 rounded-lg active" aria-current="page">Tab 1</a>
+              </li>
+              <li class="me-2">
+                  <a href="#"  class="inline-block px-4 py-3 rounded-lg hover:text-gray-900 hover:bg-neutral-100 dark:hover:bg-neutral-700 dark:hover:text-white">Tab 2</a>
+              </li>
+              <li class="me-2">
+                  <a href="#" class="inline-block px-4 py-3 rounded-lg hover:text-gray-900 hover:bg-neutral-100 dark:hover:bg-neutral-700 dark:hover:text-white">Tab 3</a>
+              </li>
+              <li class="me-2">
+                  <a href="#" class="inline-block px-4 py-3 rounded-lg hover:text-gray-900 hover:bg-neutral-100 dark:hover:bg-neutral-700 dark:hover:text-white">Tab 4</a>
+              </li>
+          </ul>
+
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <div class="sm:flex sm:gap-4">
+            <a
+              class="block rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 dark:hover:bg-teal-500"
+              href="#" hx-post="/logout"
+            >
+              logout
+            </a>
+            <button id="theme-toggle" type="button"
+                    class="text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700
+                          focus:outline-none rounded-lg text-sm p-2.5">
+              <svg class="js-theme-dark-icon hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+              </svg>
+              <svg class="js-theme-light-icon hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  |<div>
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+  </div>
+
+
+    <!-- Theme toggle script -->
+
+  <script>
+    (() => {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = stored ? stored === "dark" : prefersDark;
+      document.documentElement.classList.toggle("dark", isDark);
+    })();
+  </script>
+  
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll('#theme-toggle');
+      const darkIcons = document.querySelectorAll('.js-theme-dark-icon');
+      const lightIcons = document.querySelectorAll('.js-theme-light-icon');
+      const logo = document.getElementById('logo-img');
+
+      function setIcons(isDark) {
+        // show sun in dark mode (to switch to light), show moon in light mode
+        lightIcons.forEach(el => el.classList.toggle('hidden', !isDark));
+        darkIcons.forEach(el => el.classList.toggle('hidden', isDark));
+      }
+      function setLogo(isDark) {
+        if (logo) logo.src = isDark ? "/static/img/openvpn-dark.svg" : "/static/img/openvpn-light.svg";
+      }
+
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = stored ? stored === "dark" : prefersDark;
+
+      document.documentElement.classList.toggle("dark", isDark);
+      setIcons(isDark);
+      setLogo(isDark);
+
+      buttons.forEach(btn => btn?.addEventListener("click", () => {
+        const nowDark = !document.documentElement.classList.contains("dark");
+        document.documentElement.classList.toggle("dark", nowDark);
+        localStorage.setItem("theme", nowDark ? "dark" : "light");
+        setIcons(nowDark);
+        setLogo(nowDark);
+      }));
+    })();
+  </script>
+
+</body>
+</html>
