@@ -1,5 +1,5 @@
 use actix_web::{cookie::SameSite, delete, get, http::header, post, web, Either, HttpResponse, Responder};
-use serde::Deserialize;
+use serde::{Deserialize};
 use crate::{state::AppState, auth::{CurrentUser, create_token, require_role}};
 use crate::db::*;
 

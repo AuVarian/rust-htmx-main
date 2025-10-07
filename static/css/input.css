@@ -1,10 +1,7 @@
-/* Tell the CLI where to scan for class names */
-@source "./templates/**/*.html";
-@source "./templates/*.html";
-@source "./static/**/*.js";
-@source "./src/**/*.rs";
+/* static/css/input.css */
+@source "../../templates/**/*.html";   /* up to project root, then templates */
+@source "../js/**/*.js";               /* from css/ to static/js */
+@source "../../src/**/*.rs";           /* if you build class names in Rust */
 
-/* Make the `dark:` variant respond to html.dark */
-@custom-variant dark (&:where(.dark, .dark *));   /* <- key line */
-
+@custom-variant dark (&:where(.dark, .dark *));
 @import "tailwindcss";

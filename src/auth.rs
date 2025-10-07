@@ -5,7 +5,7 @@ use std::{future::{ready, Ready}, time::Duration};
 use time::{OffsetDateTime, Duration as TimeDuration};
 use crate::models::Role;
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Claims {
     pub sub: String,
     pub role: String,
@@ -72,7 +72,7 @@ impl FromRequest for CurrentUser {
             Some(t) => t,
             None => return std::future::ready(Err(ErrorUnauthorized("no token"))),
         };
-
+        
         let data = jsonwebtoken::decode::<crate::auth::Claims>(
             &token,
             &keys.dec,

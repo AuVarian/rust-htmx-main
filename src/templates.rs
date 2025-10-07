@@ -26,3 +26,32 @@ pub struct LoginTemplate<'a> {
     pub role: &'a str,
     pub username: Option<&'a str>,
 }
+
+
+#[derive(Template)]
+#[template(path = "tab2.html")]
+pub struct Tab2Template<'a> {
+    pub title: &'a str,
+    pub is_logged_in: bool,
+    pub role: &'a str,
+    pub username: Option<&'a str>,
+}
+
+#[derive(Template)]
+#[template(path = "tab3.html")]
+pub struct Tab3Template<'a> {
+    pub title: &'a str,
+    pub is_logged_in: bool,
+    pub role: &'a str,
+    pub username: Option<&'a str>,
+}
+
+
+#[derive(Template)]
+#[template(path = "admin.html")]
+pub struct AdminTemplate<'a> {
+    pub title: &'a str,
+    pub is_logged_in: bool,
+    pub role: &'a str,
+    pub username: Option<&'a str>,
+}

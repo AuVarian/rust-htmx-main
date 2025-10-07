@@ -1,7 +1,6 @@
 use sqlx::{SqlitePool, Row};
 use crate::models::{User};
-use argon2::{Argon2, password_hash::{PasswordHash, PasswordVerifier, SaltString}, PasswordHasher};
-use rand::rngs::OsRng;
+use argon2::{Argon2, password_hash::{PasswordHash, PasswordVerifier, SaltString,rand_core::OsRng}, PasswordHasher};
 
 pub async fn init_db(pool: &SqlitePool) -> sqlx::Result<()> {
     sqlx::query(r#"

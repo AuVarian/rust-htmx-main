@@ -21,9 +21,8 @@ async fn main() -> std::io::Result<()> {
 
     // env/config
     let db_url = env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite://data/app.db".into());
-    let jwt_secret = env::var("FEVA_JWT_SECRET").unwrap_or_else(|_| "Il0v3Ch0co14te".into());
-    //let poll_interval: u64 = env::var("FEVA_POLL_INTERVAL").ok().and_then(|s| s.parse().ok()).unwrap_or(60);
-    let access_ttl: u64 = env::var("FEVA_ACCESS_TTL").ok().and_then(|s| s.parse().ok()).unwrap_or(8*60*60);
+    let jwt_secret = env::var("JWT_SECRET").unwrap_or_else(|_| "Il0v3Ch0co14te".into());
+    let access_ttl: u64 = env::var("ACCESS_TTL").ok().and_then(|s| s.parse().ok()).unwrap_or(8*60*60);
 
     // DB
     let pool = SqlitePoolOptions::new().max_connections(5).connect(&db_url).await
@@ -49,6 +48,9 @@ async fn main() -> std::io::Result<()> {
             .service(handlers::admin_delete_user)
             .service(pages::login_page)
             .service(pages::index)
+            .service(pages::tab2)
+            .service(pages::tab3)
+            .service(pages::admin)
     })
     .bind(("0.0.0.0", 8080))?
     .workers(4)
